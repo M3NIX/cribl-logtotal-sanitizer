@@ -28,9 +28,9 @@ Requires Cribl Stream 4.19.2 or newer with Node.js 20 or newer.
 6. Commit and deploy the Worker Group.
 
 The Pack bundles its Function and dependency; no filesystem installation or npm
-commands are needed. Its internal route uses
-`typeof _raw === 'string' && _raw.length > 0` to select events for
-`logtotal-sanitizer`; a default passthrough route leaves other events unchanged.
+commands are needed. Its single internal route uses filter `true` to send all
+events to `logtotal-sanitizer`. The Function leaves events unchanged when the
+configured field is missing, empty, or not a string.
 Importing the Pack does not change the Worker Group's outer routes or Destinations.
 
 The Pack contains no secret value. Create the named Secret before using it;
@@ -50,8 +50,7 @@ Open **Pipelines > logtotal-sanitizer > LogTotal Sanitizer** inside the Pack.
 | Additional Rules (JSON) | Custom rules applied after built-in rules, in array order. |
 | Aggressive Matching | Broader matching with extra CPU cost and possible false positives; off by default. |
 
-If you change **Field**, update the Pack's sanitization route filter to check
-that field as well.
+Changing **Field** requires no route changes; all events reach the sanitizer.
 
 ### Custom rules
 
@@ -122,6 +121,12 @@ The workflow attaches the Pack and checksum to an existing release, preserving
 its title and notes. Repeated runs replace assets with the same filenames.
 
 ## Release Notes
+
+### Version 0.1.1 - 2026-12-26
+
+- Update LogTotal sanitizer to `0.2.2-beta.0`.
+- Route all events through the sanitizer with a single `true` route. Events with
+  missing, empty, or non-string field values remain unchanged.
 
 ### Version 0.1.0 - 2026-09-07
 

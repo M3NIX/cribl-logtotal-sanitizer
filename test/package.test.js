@@ -20,15 +20,10 @@ test('builds a self-contained Cribl Pack with a working sanitizer and sample', (
     assert.equal(manifest.version, pkg.version);
     const route = fs.readFileSync(path.join(stage, 'default/pipelines/route.yml'), 'utf8');
     const filters = [...route.matchAll(/filter: "([^"]+)"/g)].map(match => match[1]);
-    const accepts = new Function('_raw', `return (${filters[0]});`);
-    assert.equal(accepts('user@example.com'), true);
-    for (const value of [undefined, null, '', 0, false, {}, []]) {
-      assert.equal(accepts(value), false);
-    }
-    assert.equal(filters[1], 'true');
-    assert.match(route, /pipeline: passthru/);
-    assert.equal(fs.readFileSync(path.join(stage, 'default/pipelines/passthru/conf.yml'), 'utf8').trim(), 'functions: []');
-    assert.match(route, /pipeline: logtotal-sanitizer/);
+    assert.deepEqual(filters, ['true']);
+    assert.equal([...route.matchAll(/^  - id:/gm)].length, 1);
+    assert.deepEqual([...route.matchAll(/pipeline: (\S+)/g)].map(match => match[1]), ['logtotal-sanitizer']);
+    assert.match(route, /final: true/);
     const pipeline = fs.readFileSync(path.join(stage, 'default/pipelines/logtotal-sanitizer/conf.yml'), 'utf8');
     assert.match(pipeline, /id: logtotal_sanitize/);
     assert.match(pipeline, /C\.Secret\('logtotal_sanitizer_key', 'text'\)\.value/);

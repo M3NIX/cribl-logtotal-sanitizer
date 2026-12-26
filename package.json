@@ -1,6 +1,6 @@
 {
   "name": "cc-stream-logtotal-sanitizer",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Cribl Pack for deterministic sensitive-data sanitization with LogTotal",
   "displayName": "LogTotal Sanitizer",
@@ -20,6 +20,6 @@
   },
   "license": "MIT",
   "dependencies": {
-    "@socprime/logtotal-sanitizer": "0.1.0-beta.0"
+    "@socprime/logtotal-sanitizer": "0.2.2-beta.0"
   }
 }
